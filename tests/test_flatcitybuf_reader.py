@@ -200,3 +200,19 @@ def test_magic_sniff_tolerates_awkward_streams():
     assert looks_like_flatcitybuf(_NoTell(b"fcbXfcbYrest")) is True
     assert looks_like_flatcitybuf(_NoSeek(b"fcbXfcbYrest")) is True
     assert looks_like_flatcitybuf(_BadRead()) is False
+
+
+def test_sample_bounds_the_whole_model_not_each_feature(monkeypatch):
+    """``sample`` keeps a count over ALL features combined, not that count per feature (issue #89, H1)."""
+    from pyramids_citymodels.options import ObjectFilter
+
+    features = [_feature(f"f{i}", float(i) * 10) for i in range(5)]
+    monkeypatch.setitem(
+        sys.modules, "flatcitybuf", _fake_flatcitybuf(features, _BASE_META)
+    )
+    model = parse_flatcitybuf(
+        "ignored-by-fake.fcb", ObjectFilter.coerce(sample=2, seed=0)
+    )
+    assert (
+        len(model.objects) == 2
+    )  # not 5 — the sample is drawn once over the merged model

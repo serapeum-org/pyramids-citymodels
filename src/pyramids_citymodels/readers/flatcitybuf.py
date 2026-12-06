@@ -24,6 +24,7 @@ attribute output is unaffected. A global appearance pool declared once on the he
 import pyramids  # noqa: F401  # isort:skip  (keep first — activates vendored osgeo; see __init__)
 
 import os
+from dataclasses import replace
 from typing import Any
 
 from pyramids_citymodels.errors import CityModelError
@@ -133,9 +134,11 @@ def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> Ci
     Args:
         source: A path to a ``.fcb`` file (``str`` or :class:`os.PathLike`). Only local files are
             supported; remote HTTP-range reading is out of scope for now.
-        selector: An optional :class:`~pyramids_citymodels.options.ObjectFilter`, applied per feature
-            exactly as the CityJSON reader applies it (by id / type / attributes / bbox, before a
-            geometry is dereferenced). ``None`` reads every object.
+        selector: An optional :class:`~pyramids_citymodels.options.ObjectFilter`. The per-object
+            criteria (id / type / attributes / bbox / exclude) are applied per feature, before a
+            geometry is dereferenced; the count-bounded random ``sample`` is drawn **once** over the
+            whole merged model (so ``sample=N`` keeps N objects from the file, not N per feature).
+            ``None`` reads every object.
 
     Returns:
         The merged city model, ``source_format`` set to ``"FlatCityBuf"``, with every (kept) boundary
@@ -164,6 +167,15 @@ def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> Ci
     if meta.get("extensions") is not None:
         base["extensions"] = meta["extensions"]
 
+    # The per-object filters (id / type / attributes / bbox / exclude) are applied per feature — each
+    # matches one object at a time, so they compose correctly across the merge. The random ``sample`` is
+    # count-bounded, so it must be drawn ONCE over the whole merged model (as ``parse_cityjson`` does on a
+    # single document), never re-applied per feature; strip it from the per-feature selector here and
+    # apply it after merging.
+    per_feature_selector = (
+        replace(selector, sample=None, seed=None) if selector is not None else None
+    )
+
     merged: CityModel | None = None
     for feature in reader.select_all():
         cityjson_feature = flatcitybuf.to_cityjson_feature(feature, header)
@@ -176,7 +188,7 @@ def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> Ci
         # correctly needs cross-feature material/texture index remapping, which is a follow-up (see the
         # module docstring). Footprint and attribute output is unaffected; only full material/texture
         # round-trip is deferred.
-        model = parse_cityjson(document, selector)
+        model = parse_cityjson(document, per_feature_selector)
         if merged is None:
             merged = model
         else:
@@ -188,7 +200,17 @@ def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> Ci
         empty = dict(base)
         empty["CityObjects"] = {}
         empty["vertices"] = []
-        merged = parse_cityjson(empty, selector)
+        merged = parse_cityjson(empty, per_feature_selector)
+
+    # Draw the count-bounded random sample once, over every object that survived the per-feature filters
+    # across all features — so ``sample=N`` keeps N objects from the whole file, not N per feature.
+    if selector is not None and selector.sample is not None and merged.objects:
+        kept = selector.sample_ids(list(merged.objects))
+        merged.objects = {
+            object_id: obj
+            for object_id, obj in merged.objects.items()
+            if object_id in kept
+        }
 
     merged.source_format = "FlatCityBuf"
     return merged
