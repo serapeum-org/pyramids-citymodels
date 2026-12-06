@@ -64,7 +64,7 @@
     
     
   <meta name="panzoom-theme" content="material">
-<meta name="panzoom-data" content='{"selectors": [".mermaid", ".d2"], "initial_zoom_level": 1.0}'> </head>
+<meta name="panzoom-data" content='{"selectors": [".d2", ".mermaid"], "initial_zoom_level": 1.0}'> </head>
   
   
     
@@ -970,6 +970,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.drivers.flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flatcitybuf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="flatcitybuf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FlatCityBufDriver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1093,6 +1121,45 @@
     <span class="md-ellipsis">
       
         looks_like_3dtiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flatcitybuf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="flatcitybuf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_flatcitybuf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        looks_like_flatcitybuf
       
     </span>
   </a>
@@ -2156,6 +2223,34 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.drivers.flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flatcitybuf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="flatcitybuf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FlatCityBufDriver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2279,6 +2374,45 @@
     <span class="md-ellipsis">
       
         looks_like_3dtiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flatcitybuf
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="flatcitybuf">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_flatcitybuf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        looks_like_flatcitybuf
       
     </span>
   </a>
@@ -2457,7 +2591,7 @@
 
 
 <h1 id="drivers"><a class="toclink" href="#drivers">Drivers</a><a class="headerlink" href="#drivers" title="Permanent link">#</a></h1>
-<p><code>pyramids-citymodels</code> ships three readers for the 3D city-model exchange formats. Each turns a file
+<p><code>pyramids-citymodels</code> ships four readers for the 3D city-model exchange formats. Each turns a file
 into a <code>pyramids</code> <a href="https://serapeum-org.github.io/pyramids/latest/"><code>FeatureCollection</code></a> — a
 GeoDataFrame subclass — using one flat row model: a <code>surface_type</code> discriminator column and a
 <code>parent_id</code> foreign key, with the object's attributes passed through.</p>
@@ -2489,10 +2623,21 @@ GeoDataFrame subclass — using one flat row model: a <code>surface_type</code> 
 <td><code>tileset.json</code> (<code>.json</code>, content-sniffed), <code>.b3dm</code>, <code>.glb</code></td>
 <td>stdlib <code>struct</code> + <code>numpy</code></td>
 </tr>
+<tr>
+<td><code>FlatCityBufDriver</code></td>
+<td><code>flatcitybuf</code></td>
+<td><code>.fcb</code> (magic-sniffed)</td>
+<td>optional <code>[flatcitybuf]</code> extra</td>
+</tr>
 </tbody>
 </table>
-<p>None declares a separate GDAL or any heavy backend: parsing is pure standard library (plus the
-<code>numpy</code>/<code>shapely</code>/<code>geopandas</code> that <code>pyramids-core</code> already provides).</p>
+<p>Only <code>FlatCityBufDriver</code> needs an optional backend — the <code>[flatcitybuf]</code> extra (a pure-Python wheel),
+imported lazily so a bare install still reads every other format; the other three parse with the pure
+standard library (plus the <code>numpy</code>/<code>shapely</code>/<code>geopandas</code> that <code>pyramids-core</code> already provides).
+<strong>FlatCityBuf</strong> is the cloud-optimised CityJSON encoding (FlatBuffers); each feature is a
+<code>CityJSONFeature</code>, so reading is round-tripped through the CityJSON path. This first version reads
+geometry, semantics, attributes, CRS and metadata; per-feature appearance pools (materials/textures)
+are not yet merged, and writing <code>.fcb</code> is out of scope (the upstream library is read-only).</p>
 <h2 id="usage"><a class="toclink" href="#usage">Usage</a><a class="headerlink" href="#usage" title="Permanent link">#</a></h2>
 <p>A released <code>pyramids-core</code> (≥ 0.72.0) exposes the <code>pyramids.vector_drivers</code> registry, so a
 city-model file is read through <code>pyramids</code> itself — the driver is selected by content, or named
@@ -6903,6 +7048,566 @@ semantic surfaces, so each feature's footprint becomes one row either way.</p>
 
     </div>
 
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="pyramids_citymodels.drivers.flatcitybuf" class="doc doc-heading"><a href="#pyramids_citymodels.drivers.flatcitybuf" class="toclink">
+            <code>pyramids_citymodels.drivers.flatcitybuf</code>
+
+
+</a><a href="#pyramids_citymodels.drivers.flatcitybuf" class="headerlink" title="Permanent link">#</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>The FlatCityBuf vector driver (issue #89).</p>
+<p>Registered into the <code>pyramids.vector_drivers</code> entry-point group alongside the CityJSON, CityGML and
+3D Tiles drivers, this is what <code>FeatureCollection.read_file</code> dispatches a FlatCityBuf (<code>.fcb</code>) read
+into. It follows the class-attribute contract pyramids' registry reads without constructing the driver,
+so discovery imports neither the reader nor the optional <code>flatcitybuf</code> backend.</p>
+<p><code>.fcb</code> is a FlatBuffers container, so :meth:<code>can_open</code> sniffs the FlatCityBuf <strong>magic bytes</strong> rather
+than a suffix — and does so without importing <code>flatcitybuf</code>, so a bare install still recognises the
+format. The driver keeps <code>extra = None</code> (it is <strong>not</strong> gated at discovery): reading a <code>.fcb</code>
+imports <code>flatcitybuf</code> lazily inside :meth:<code>read</code> and raises a clear "install the <code>[flatcitybuf]</code>
+extra" error when it is missing, rather than being silently skipped at discovery and leaving the user
+with GDAL's opaque "not recognized" error — the same reasoning that keeps the 3D Tiles driver's Draco
+backend lazy. Reading is the only capability; writing <code>.fcb</code> is out of scope (the upstream library is
+read-only).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver" class="doc doc-heading"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver" class="toclink">
+            <code>FlatCityBufDriver</code>
+
+
+</a><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver" class="headerlink" title="Permanent link">#</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Read FlatCityBuf (<code>.fcb</code>) — cloud-optimised CityJSON — as a <code>FeatureCollection</code>.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/pyramids_citymodels/drivers/flatcitybuf.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-23" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-23"></a><span class="k">class</span><span class="w"> </span><span class="nc">FlatCityBufDriver</span><span class="p">:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-24" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-24"></a><span class="w">    </span><span class="sd">"""Read FlatCityBuf (``.fcb``) — cloud-optimised CityJSON — as a ``FeatureCollection``."""</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-25" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-25"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-26" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-26"></a>    <span class="n">name</span> <span class="o">=</span> <span class="s2">"flatcitybuf"</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-27" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-27"></a>    <span class="n">long_name</span> <span class="o">=</span> <span class="s2">"FlatCityBuf (cloud-optimised CityJSON — FlatBuffers)"</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-28" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-28"></a>    <span class="n">api_version</span> <span class="o">=</span> <span class="mi">1</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-29" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-29"></a>    <span class="n">suffixes</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".fcb"</span><span class="p">,)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-30" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-30"></a>    <span class="n">schemes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-31" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-31"></a>    <span class="n">capabilities</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"read"</span><span class="p">})</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-32" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-32"></a>    <span class="c1">#: Not a discovery gate: the driver is always discovered so a bare-install `.fcb` read raises a</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-33" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-33"></a>    <span class="c1">#: clear "install the [flatcitybuf] extra" error (mirroring the 3D Tiles/Draco precedent), rather</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-34" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-34"></a>    <span class="c1">#: than being skipped and falling through to GDAL. The `flatcitybuf` import is lazy, inside `read`.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-35" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-35"></a>    <span class="n">extra</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-36" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-36"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-37" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-37"></a>    <span class="nd">@classmethod</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-38" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-38"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">can_open</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-39" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-39"></a><span class="w">        </span><span class="sd">"""Return ``True`` only when ``source`` begins with the FlatCityBuf magic bytes.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-40" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-40"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-41" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-41"></a><span class="sd">        Sniffs the magic rather than trusting the suffix, and imports nothing, so it works on a bare</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-42" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-42"></a><span class="sd">        install and never raises.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-43" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-43"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-44" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-44"></a><span class="sd">        Examples:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-45" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-45"></a><span class="sd">            - A FlatCityBuf file is claimed; a CityJSON document sharing nothing but intent is declined:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-46" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-46"></a><span class="sd">                ```python</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-47" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-47"></a><span class="sd">                &gt;&gt;&gt; FlatCityBufDriver.can_open(b"fcbXfcbY and the rest of the file")</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-48" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-48"></a><span class="sd">                True</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-49" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-49"></a><span class="sd">                &gt;&gt;&gt; FlatCityBufDriver.can_open('{"type": "CityJSON", "CityObjects": {}}')</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-50" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-50"></a><span class="sd">                False</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-51" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-51"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-52" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-52"></a><span class="sd">                ```</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-53" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-53"></a><span class="sd">        """</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-54" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-54"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.readers.flatcitybuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">looks_like_flatcitybuf</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-55" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-55"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-56" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-56"></a>        <span class="k">return</span> <span class="n">looks_like_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-57" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-57"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-58" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-58"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-59" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-59"></a><span class="w">        </span><span class="sd">"""Parse ``source`` and flatten it into a :class:`pyramids.feature.FeatureCollection`.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-60" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-60"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-61" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-61"></a><span class="sd">        Keyword Args:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-62" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-62"></a><span class="sd">            ids: Read only objects with these ids (a str or iterable of strings).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-63" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-63"></a><span class="sd">            types: Read only objects of these types (e.g. ``"Building"``).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-64" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-64"></a><span class="sd">            attributes: Read only objects whose attributes satisfy these criteria (scalar equality or a</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-65" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-65"></a><span class="sd">                predicate mapping such as ``{"ge": 10}``).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-66" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-66"></a><span class="sd">            bbox: ``(xmin, ymin, xmax, ymax)`` prefilter in the file's CRS.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-67" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-67"></a><span class="sd">            exclude: ids/types/attributes to drop (the negation of the keep criteria).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-68" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-68"></a><span class="sd">            sample: Keep a random subset — a ``float`` fraction or an ``int`` count — of the matches.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-69" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-69"></a><span class="sd">            seed: Seed for ``sample``, for a reproducible subset.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-70" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-70"></a><span class="sd">            strategy: ``"footprint"`` or ``"semantic_surfaces"`` (default).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-71" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-71"></a><span class="sd">            lod: Level of detail to select; ``None`` takes the highest present.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-72" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-72"></a><span class="sd">            geometry_dimension: ``"xyz"`` (default) keeps Z, ``"xy"`` drops it.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-73" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-73"></a><span class="sd">            child_inherits_parent_attributes: Whether child rows carry parent attributes.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-74" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-74"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-75" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-75"></a><span class="sd">        Raises:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-76" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-76"></a><span class="sd">            CityModelError: If the optional ``[flatcitybuf]`` extra is not installed.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-77" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-77"></a><span class="sd">        """</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-78" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-78"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.flatten</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_feature_collection</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-79" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-79"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObjectFilter</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-80" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-80"></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.readers.flatcitybuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_flatcitybuf</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-81" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-81"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-82" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-82"></a>        <span class="n">selector</span> <span class="o">=</span> <span class="n">ObjectFilter</span><span class="o">.</span><span class="n">coerce</span><span class="p">(</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-83" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-83"></a>            <span class="n">ids</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"ids"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-84" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-84"></a>            <span class="n">types</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"types"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-85" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-85"></a>            <span class="n">attributes</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"attributes"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-86" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-86"></a>            <span class="n">bbox</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-87" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-87"></a>            <span class="n">exclude</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"exclude"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-88" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-88"></a>            <span class="n">sample</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"sample"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-89" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-89"></a>            <span class="n">seed</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-90" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-90"></a>        <span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-91" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-91"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">parse_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-92" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver--source--__codelineno-0-92"></a>        <span class="k">return</span> <span class="n">to_feature_collection</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open" class="doc doc-heading"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open" class="toclink">
+            <code class="highlight language-python"><span class="n">can_open</span><span class="p">(</span><span class="n">source</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+</a><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open" class="headerlink" title="Permanent link">#</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return <code>True</code> only when <code>source</code> begins with the FlatCityBuf magic bytes.</p>
+<p>Sniffs the magic rather than trusting the suffix, and imports nothing, so it works on a bare
+install and never raises.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <ul>
+<li>A FlatCityBuf file is claimed; a CityJSON document sharing nothing but intent is declined:
+    <div class="highlight"><pre><span></span><code><a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-1" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-1" href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">FlatCityBufDriver</span><span class="o">.</span><span class="n">can_open</span><span class="p">(</span><span class="sa">b</span><span class="s2">"fcbXfcbY and the rest of the file"</span><span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-2" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-2" href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-2"></a><span class="kc">True</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-3" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-3" href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">FlatCityBufDriver</span><span class="o">.</span><span class="n">can_open</span><span class="p">(</span><span class="s1">'{"type": "CityJSON", "CityObjects": </span><span class="si">{}</span><span class="s1">}'</span><span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-4" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-4" href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--__codelineno-0-4"></a><span class="kc">False</span>
+</code></pre></div></li>
+</ul>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/pyramids_citymodels/drivers/flatcitybuf.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-56">56</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-37" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-37"></a><span class="nd">@classmethod</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-38" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-38"></a><span class="k">def</span><span class="w"> </span><span class="nf">can_open</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-39" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-39"></a><span class="w">    </span><span class="sd">"""Return ``True`` only when ``source`` begins with the FlatCityBuf magic bytes.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-40" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-40"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-41" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-41"></a><span class="sd">    Sniffs the magic rather than trusting the suffix, and imports nothing, so it works on a bare</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-42" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-42"></a><span class="sd">    install and never raises.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-43" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-43"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-44" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-44"></a><span class="sd">    Examples:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-45" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-45"></a><span class="sd">        - A FlatCityBuf file is claimed; a CityJSON document sharing nothing but intent is declined:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-46" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-46"></a><span class="sd">            ```python</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-47" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-47"></a><span class="sd">            &gt;&gt;&gt; FlatCityBufDriver.can_open(b"fcbXfcbY and the rest of the file")</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-48" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-48"></a><span class="sd">            True</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-49" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-49"></a><span class="sd">            &gt;&gt;&gt; FlatCityBufDriver.can_open('{"type": "CityJSON", "CityObjects": {}}')</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-50" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-50"></a><span class="sd">            False</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-51" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-51"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-52" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-52"></a><span class="sd">            ```</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-53" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-53"></a><span class="sd">    """</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-54" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-54"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.readers.flatcitybuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">looks_like_flatcitybuf</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-55" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-55"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-56" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.can_open--source--__codelineno-0-56"></a>    <span class="k">return</span> <span class="n">looks_like_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read" class="doc doc-heading"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read" class="toclink">
+            <code class="highlight language-python"><span class="n">read</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+
+</a><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read" class="headerlink" title="Permanent link">#</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Parse <code>source</code> and flatten it into a :class:<code>pyramids.feature.FeatureCollection</code>.</p>
+
+
+<p><span class="doc-section-title">Other Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code>ids</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Read only objects with these ids (a str or iterable of strings).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>types</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Read only objects of these types (e.g. <code>"Building"</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>attributes</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Read only objects whose attributes satisfy these criteria (scalar equality or a
+predicate mapping such as <code>{"ge": 10}</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>bbox</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>(xmin, ymin, xmax, ymax)</code> prefilter in the file's CRS.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>exclude</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>ids/types/attributes to drop (the negation of the keep criteria).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>sample</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Keep a random subset — a <code>float</code> fraction or an <code>int</code> count — of the matches.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>seed</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seed for <code>sample</code>, for a reproducible subset.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>strategy</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"footprint"</code> or <code>"semantic_surfaces"</code> (default).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>lod</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Level of detail to select; <code>None</code> takes the highest present.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>geometry_dimension</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"xyz"</code> (default) keeps Z, <code>"xy"</code> drops it.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>child_inherits_parent_attributes</code></td>
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether child rows carry parent attributes.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="CityModelError">CityModelError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the optional <code>[flatcitybuf]</code> extra is not installed.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/pyramids_citymodels/drivers/flatcitybuf.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-92">92</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-58" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-58"></a><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-59" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-59"></a><span class="w">    </span><span class="sd">"""Parse ``source`` and flatten it into a :class:`pyramids.feature.FeatureCollection`.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-60" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-60"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-61" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-61"></a><span class="sd">    Keyword Args:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-62" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-62"></a><span class="sd">        ids: Read only objects with these ids (a str or iterable of strings).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-63" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-63"></a><span class="sd">        types: Read only objects of these types (e.g. ``"Building"``).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-64" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-64"></a><span class="sd">        attributes: Read only objects whose attributes satisfy these criteria (scalar equality or a</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-65" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-65"></a><span class="sd">            predicate mapping such as ``{"ge": 10}``).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-66" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-66"></a><span class="sd">        bbox: ``(xmin, ymin, xmax, ymax)`` prefilter in the file's CRS.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-67" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-67"></a><span class="sd">        exclude: ids/types/attributes to drop (the negation of the keep criteria).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-68" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-68"></a><span class="sd">        sample: Keep a random subset — a ``float`` fraction or an ``int`` count — of the matches.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-69" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-69"></a><span class="sd">        seed: Seed for ``sample``, for a reproducible subset.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-70" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-70"></a><span class="sd">        strategy: ``"footprint"`` or ``"semantic_surfaces"`` (default).</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-71" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-71"></a><span class="sd">        lod: Level of detail to select; ``None`` takes the highest present.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-72" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-72"></a><span class="sd">        geometry_dimension: ``"xyz"`` (default) keeps Z, ``"xy"`` drops it.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-73" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-73"></a><span class="sd">        child_inherits_parent_attributes: Whether child rows carry parent attributes.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-74" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-74"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-75" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-75"></a><span class="sd">    Raises:</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-76" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-76"></a><span class="sd">        CityModelError: If the optional ``[flatcitybuf]`` extra is not installed.</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-77" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-77"></a><span class="sd">    """</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-78" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-78"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.flatten</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_feature_collection</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-79" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-79"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObjectFilter</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-80" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-80"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids_citymodels.readers.flatcitybuf</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_flatcitybuf</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-81" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-81"></a>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-82" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-82"></a>    <span class="n">selector</span> <span class="o">=</span> <span class="n">ObjectFilter</span><span class="o">.</span><span class="n">coerce</span><span class="p">(</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-83" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-83"></a>        <span class="n">ids</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"ids"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-84" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-84"></a>        <span class="n">types</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"types"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-85" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-85"></a>        <span class="n">attributes</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"attributes"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-86" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-86"></a>        <span class="n">bbox</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"bbox"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-87" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-87"></a>        <span class="n">exclude</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"exclude"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-88" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-88"></a>        <span class="n">sample</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"sample"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-89" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-89"></a>        <span class="n">seed</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-90" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-90"></a>    <span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-91" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-91"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">parse_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
+<a id="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-92" name="pyramids_citymodels.drivers.flatcitybuf.FlatCityBufDriver.read--source--__codelineno-0-92"></a>    <span class="k">return</span> <span class="n">to_feature_collection</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
 </div><h2 id="reading-api"><a class="toclink" href="#reading-api">Reading API</a><a class="headerlink" href="#reading-api" title="Permanent link">#</a></h2>
 <p>The functions the drivers build on — useful when you want the intermediate representation or the
 flattener directly.</p>
@@ -8345,6 +9050,427 @@ GeoJSON) and a <code>.b3dm</code>/<code>.glb</code> binary. A tileset is recogni
 <a id="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-334" name="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-334"></a>            <span class="k">return</span> <span class="kc">True</span>
 <a id="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-335" name="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-335"></a>    <span class="n">document</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_load_tileset</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
 <a id="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-336" name="pyramids_citymodels.readers.threedtiles.looks_like_3dtiles--source--__codelineno-0-336"></a>    <span class="k">return</span> <span class="n">_is_tileset</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="pyramids_citymodels.readers.flatcitybuf" class="doc doc-heading"><a href="#pyramids_citymodels.readers.flatcitybuf" class="toclink">
+            <code>pyramids_citymodels.readers.flatcitybuf</code>
+
+
+</a><a href="#pyramids_citymodels.readers.flatcitybuf" class="headerlink" title="Permanent link">#</a></h3>
+
+    <div class="doc doc-contents first">
+
+        <p>Parse FlatCityBuf (<code>.fcb</code>) into the shared IR (issue #89).</p>
+<p>FlatCityBuf is a cloud-optimised CityJSON encoding: a FlatBuffers container with a packed R-tree
+spatial index and B+-tree attribute indices, holding the CityJSON data model. The optional
+<code>flatcitybuf</code> package (the <code>[flatcitybuf]</code> extra) decodes it into <strong>CityJSONSeq</strong>-shaped data — a
+header (<code>transform</code> / <code>metadata</code> / version, plus any appearance palette or Extensions) and one
+<code>CityJSONFeature</code> per city feature, each with its own local, quantized <code>vertices</code>.</p>
+<p>:func:<code>parse_flatcitybuf</code> reuses the CityJSON reader instead of re-implementing one: it combines the
+header with each feature into a standalone CityJSON document and runs it through
+:func:<code>~pyramids_citymodels.readers.cityjson.parse_cityjson</code> (which applies the <code>transform</code>,
+dereferences boundaries, and carries semantics / Extensions), then merges the per-feature models into
+one. Because <code>parse_cityjson</code> dereferences boundaries to coordinate tuples, merging the per-feature
+models carries no vertex-index clash. The <code>flatcitybuf</code> import is lazy — only the read path needs it,
+so a bare install reads the other city-model formats unchanged.</p>
+<p>Scope / known limitation (this first version): geometry, semantic surfaces, attributes, CRS and
+document metadata are read; <strong>per-feature appearance pools</strong> (materials / textures) are NOT merged into
+the model-level appearance pool — FlatCityBuf stores one self-contained appearance pool per feature, and
+unifying them needs cross-feature material/texture index remapping, which is a follow-up. Footprint and
+attribute output is unaffected. A global appearance pool declared once on the header is still carried.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf" class="doc doc-heading"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf" class="toclink">
+            <code class="highlight language-python"><span class="n">parse_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">selector</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</a><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf" class="headerlink" title="Permanent link">#</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Parse a FlatCityBuf (<code>.fcb</code>) file into a :class:<code>~pyramids_citymodels.ir.CityModel</code>.</p>
+<p>Each FlatCityBuf feature is a <code>CityJSONFeature</code> with its own local, quantized <code>vertices</code>; this
+combines the header (<code>transform</code> / CRS / metadata / appearance / Extensions) with each feature
+into a standalone CityJSON document, parses it with
+:func:<code>~pyramids_citymodels.readers.cityjson.parse_cityjson</code>, and merges the per-feature objects
+into one model.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>source</code>
+            </td>
+            <td>
+                  <code><span title="typing.Any">Any</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A path to a <code>.fcb</code> file (<code>str</code> or :class:<code>os.PathLike</code>). Only local files are
+supported; remote HTTP-range reading is out of scope for now.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>selector</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;ObjectFilter&lt;/code&gt;
+
+
+  &lt;span class=&quot;doc doc-labels&quot;&gt;
+      &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
+  &lt;/span&gt; (&lt;code&gt;pyramids_citymodels.options.ObjectFilter&lt;/code&gt;)" href="#pyramids_citymodels.options.ObjectFilter">ObjectFilter</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>An optional :class:<code>~pyramids_citymodels.options.ObjectFilter</code>, applied per feature
+exactly as the CityJSON reader applies it (by id / type / attributes / bbox, before a
+geometry is dereferenced). <code>None</code> reads every object.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pyramids_citymodels.ir.CityModel">CityModel</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The merged city model, <code>source_format</code> set to <code>"FlatCityBuf"</code>, with every (kept) boundary</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pyramids_citymodels.ir.CityModel">CityModel</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>dereferenced to transformed coordinate tuples.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;CityModelError&lt;/code&gt; (&lt;code&gt;pyramids_citymodels.errors.CityModelError&lt;/code&gt;)" href="#pyramids_citymodels.errors.CityModelError">CityModelError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the <code>[flatcitybuf]</code> extra is not installed, or <code>source</code> is not a path.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/pyramids_citymodels/readers/flatcitybuf.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-133">133</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-144">144</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-145">145</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-146">146</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-147">147</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-148">148</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-149">149</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-150">150</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-151">151</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-152">152</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-153">153</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-154">154</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-155">155</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-156">156</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-157">157</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-158">158</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-159">159</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-160">160</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-161">161</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-162">162</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-163">163</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-165">165</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-166">166</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-167">167</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-168">168</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-169">169</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-194">194</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-124" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-124"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">selector</span><span class="p">:</span> <span class="s2">"ObjectFilter | None"</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CityModel</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-125" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-125"></a><span class="w">    </span><span class="sd">"""Parse a FlatCityBuf (``.fcb``) file into a :class:`~pyramids_citymodels.ir.CityModel`.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-126" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-126"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-127" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-127"></a><span class="sd">    Each FlatCityBuf feature is a ``CityJSONFeature`` with its own local, quantized ``vertices``; this</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-128" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-128"></a><span class="sd">    combines the header (``transform`` / CRS / metadata / appearance / Extensions) with each feature</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-129" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-129"></a><span class="sd">    into a standalone CityJSON document, parses it with</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-130" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-130"></a><span class="sd">    :func:`~pyramids_citymodels.readers.cityjson.parse_cityjson`, and merges the per-feature objects</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-131" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-131"></a><span class="sd">    into one model.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-132" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-132"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-133" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-133"></a><span class="sd">    Args:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-134" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-134"></a><span class="sd">        source: A path to a ``.fcb`` file (``str`` or :class:`os.PathLike`). Only local files are</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-135" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-135"></a><span class="sd">            supported; remote HTTP-range reading is out of scope for now.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-136" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-136"></a><span class="sd">        selector: An optional :class:`~pyramids_citymodels.options.ObjectFilter`, applied per feature</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-137" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-137"></a><span class="sd">            exactly as the CityJSON reader applies it (by id / type / attributes / bbox, before a</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-138" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-138"></a><span class="sd">            geometry is dereferenced). ``None`` reads every object.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-139" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-139"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-140" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-140"></a><span class="sd">    Returns:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-141" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-141"></a><span class="sd">        The merged city model, ``source_format`` set to ``"FlatCityBuf"``, with every (kept) boundary</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-142" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-142"></a><span class="sd">        dereferenced to transformed coordinate tuples.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-143" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-143"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-144" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-144"></a><span class="sd">    Raises:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-145" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-145"></a><span class="sd">        CityModelError: If the ``[flatcitybuf]`` extra is not installed, or ``source`` is not a path.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-146" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-146"></a><span class="sd">    """</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-147" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-147"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">)):</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-148" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-148"></a>        <span class="k">raise</span> <span class="n">CityModelError</span><span class="p">(</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-149" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-149"></a>            <span class="sa">f</span><span class="s2">"parse_flatcitybuf reads a .fcb file path, not </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-150" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-150"></a>        <span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-151" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-151"></a>    <span class="n">flatcitybuf</span> <span class="o">=</span> <span class="n">_import_flatcitybuf</span><span class="p">()</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-152" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-152"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-153" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-153"></a>    <span class="n">reader</span> <span class="o">=</span> <span class="n">flatcitybuf</span><span class="o">.</span><span class="n">FcbReader</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">source</span><span class="p">))</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-154" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-154"></a>    <span class="n">header</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">header</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-155" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-155"></a>    <span class="n">meta</span> <span class="o">=</span> <span class="n">flatcitybuf</span><span class="o">.</span><span class="n">to_cityjson_metadata</span><span class="p">(</span><span class="n">header</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-156" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-156"></a>    <span class="n">base</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-157" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-157"></a>        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"CityJSON"</span><span class="p">,</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-158" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-158"></a>        <span class="s2">"version"</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version"</span><span class="p">),</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-159" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-159"></a>        <span class="s2">"transform"</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"transform"</span><span class="p">),</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-160" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-160"></a>        <span class="s2">"metadata"</span><span class="p">:</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"metadata"</span><span class="p">,</span> <span class="p">{})</span> <span class="ow">or</span> <span class="p">{},</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-161" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-161"></a>    <span class="p">}</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-162" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-162"></a>    <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"appearance"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-163" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-163"></a>        <span class="n">base</span><span class="p">[</span><span class="s2">"appearance"</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"appearance"</span><span class="p">]</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-164" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-164"></a>    <span class="k">if</span> <span class="n">meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"extensions"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-165" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-165"></a>        <span class="n">base</span><span class="p">[</span><span class="s2">"extensions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"extensions"</span><span class="p">]</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-166" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-166"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-167" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-167"></a>    <span class="n">merged</span><span class="p">:</span> <span class="n">CityModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-168" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-168"></a>    <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">reader</span><span class="o">.</span><span class="n">select_all</span><span class="p">():</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-169" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-169"></a>        <span class="n">cityjson_feature</span> <span class="o">=</span> <span class="n">flatcitybuf</span><span class="o">.</span><span class="n">to_cityjson_feature</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-170" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-170"></a>        <span class="n">document</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-171" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-171"></a>        <span class="n">document</span><span class="p">[</span><span class="s2">"CityObjects"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cityjson_feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"CityObjects"</span><span class="p">,</span> <span class="p">{})</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-172" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-172"></a>        <span class="n">document</span><span class="p">[</span><span class="s2">"vertices"</span><span class="p">]</span> <span class="o">=</span> <span class="n">cityjson_feature</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vertices"</span><span class="p">,</span> <span class="p">[])</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-173" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-173"></a>        <span class="c1"># Appearance: a global pool declared on the header is carried (see ``base`` above). A</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-174" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-174"></a>        <span class="c1"># *per-feature* appearance pool — which FlatCityBuf emits for textured data, one self-contained</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-175" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-175"></a>        <span class="c1"># pool per feature — is deliberately NOT merged into the single model-level pool here: doing so</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-176" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-176"></a>        <span class="c1"># correctly needs cross-feature material/texture index remapping, which is a follow-up (see the</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-177" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-177"></a>        <span class="c1"># module docstring). Footprint and attribute output is unaffected; only full material/texture</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-178" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-178"></a>        <span class="c1"># round-trip is deferred.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-179" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-179"></a>        <span class="n">model</span> <span class="o">=</span> <span class="n">parse_cityjson</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-180" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-180"></a>        <span class="k">if</span> <span class="n">merged</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-181" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-181"></a>            <span class="n">merged</span> <span class="o">=</span> <span class="n">model</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-182" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-182"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-183" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-183"></a>            <span class="n">merged</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">objects</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-184" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-184"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-185" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-185"></a>    <span class="k">if</span> <span class="p">(</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-186" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-186"></a>        <span class="n">merged</span> <span class="ow">is</span> <span class="kc">None</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-187" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-187"></a>    <span class="p">):</span>  <span class="c1"># a header with no features: an empty model that still carries the header info</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-188" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-188"></a>        <span class="n">empty</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-189" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-189"></a>        <span class="n">empty</span><span class="p">[</span><span class="s2">"CityObjects"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-190" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-190"></a>        <span class="n">empty</span><span class="p">[</span><span class="s2">"vertices"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-191" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-191"></a>        <span class="n">merged</span> <span class="o">=</span> <span class="n">parse_cityjson</span><span class="p">(</span><span class="n">empty</span><span class="p">,</span> <span class="n">selector</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-192" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-192"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-193" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-193"></a>    <span class="n">merged</span><span class="o">.</span><span class="n">source_format</span> <span class="o">=</span> <span class="s2">"FlatCityBuf"</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-194" name="pyramids_citymodels.readers.flatcitybuf.parse_flatcitybuf--source--__codelineno-0-194"></a>    <span class="k">return</span> <span class="n">merged</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf" class="doc doc-heading"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf" class="toclink">
+            <code class="highlight language-python"><span class="n">looks_like_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">)</span></code>
+
+</a><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf" class="headerlink" title="Permanent link">#</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return <code>True</code> when <code>source</code> begins with the FlatCityBuf magic bytes.</p>
+<p>This is the content sniff the driver's <code>can_open</code> uses. It reads only the first few bytes and
+imports nothing, so it works on a bare install (no <code>[flatcitybuf]</code> extra) and never raises — a
+missing file, a text document, or a short stream simply returns <code>False</code>.</p>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <ul>
+<li>A FlatCityBuf file is recognised by its magic; other content is declined:
+    <div class="highlight"><pre><span></span><code><a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-1" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-1" href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">looks_like_flatcitybuf</span><span class="p">(</span><span class="sa">b</span><span class="s2">"fcbXfcbY and the rest of the file"</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-2" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-2" href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-2"></a><span class="kc">True</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-3" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-3" href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-3"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">looks_like_flatcitybuf</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"type": "CityJSON"}'</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-4" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-4" href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--__codelineno-0-4"></a><span class="kc">False</span>
+</code></pre></div></li>
+</ul>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/pyramids_citymodels/readers/flatcitybuf.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-94">94</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-95">95</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-96">96</a></span>
+<span class="normal"><a href="#pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-97">97</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-74" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-74"></a><span class="k">def</span><span class="w"> </span><span class="nf">looks_like_flatcitybuf</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-75" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-75"></a><span class="w">    </span><span class="sd">"""Return ``True`` when ``source`` begins with the FlatCityBuf magic bytes.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-76" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-76"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-77" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-77"></a><span class="sd">    This is the content sniff the driver's ``can_open`` uses. It reads only the first few bytes and</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-78" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-78"></a><span class="sd">    imports nothing, so it works on a bare install (no ``[flatcitybuf]`` extra) and never raises — a</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-79" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-79"></a><span class="sd">    missing file, a text document, or a short stream simply returns ``False``.</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-80" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-80"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-81" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-81"></a><span class="sd">    Examples:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-82" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-82"></a><span class="sd">        - A FlatCityBuf file is recognised by its magic; other content is declined:</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-83" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-83"></a><span class="sd">            ```python</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-84" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-84"></a><span class="sd">            &gt;&gt;&gt; looks_like_flatcitybuf(b"fcbXfcbY and the rest of the file")</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-85" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-85"></a><span class="sd">            True</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-86" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-86"></a><span class="sd">            &gt;&gt;&gt; looks_like_flatcitybuf(b'{"type": "CityJSON"}')</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-87" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-87"></a><span class="sd">            False</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-88" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-88"></a>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-89" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-89"></a><span class="sd">            ```</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-90" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-90"></a><span class="sd">    """</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-91" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-91"></a>    <span class="n">head</span> <span class="o">=</span> <span class="n">_magic_head</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-92" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-92"></a>    <span class="k">return</span> <span class="p">(</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-93" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-93"></a>        <span class="n">head</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-94" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-94"></a>        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">head</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">_MAGIC_LEN</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-95" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-95"></a>        <span class="ow">and</span> <span class="n">head</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">==</span> <span class="n">_MAGIC</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-96" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-96"></a>        <span class="ow">and</span> <span class="n">head</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span> <span class="o">==</span> <span class="n">_MAGIC</span>
+<a id="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-97" name="pyramids_citymodels.readers.flatcitybuf.looks_like_flatcitybuf--source--__codelineno-0-97"></a>    <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
