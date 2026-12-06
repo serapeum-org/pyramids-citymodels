@@ -9,9 +9,16 @@ header (``transform`` / ``metadata`` / version, plus any appearance palette or E
 :func:`parse_flatcitybuf` reuses the CityJSON reader instead of re-implementing one: it combines the
 header with each feature into a standalone CityJSON document and runs it through
 :func:`~pyramids_citymodels.readers.cityjson.parse_cityjson` (which applies the ``transform``,
-dereferences boundaries, and carries semantics / appearance / Extensions), then merges the per-feature
-models into one. The ``flatcitybuf`` import is lazy — only the read path needs it, so a bare install
-reads the other city-model formats unchanged.
+dereferences boundaries, and carries semantics / Extensions), then merges the per-feature models into
+one. Because ``parse_cityjson`` dereferences boundaries to coordinate tuples, merging the per-feature
+models carries no vertex-index clash. The ``flatcitybuf`` import is lazy — only the read path needs it,
+so a bare install reads the other city-model formats unchanged.
+
+Scope / known limitation (this first version): geometry, semantic surfaces, attributes, CRS and
+document metadata are read; **per-feature appearance pools** (materials / textures) are NOT merged into
+the model-level appearance pool — FlatCityBuf stores one self-contained appearance pool per feature, and
+unifying them needs cross-feature material/texture index remapping, which is a follow-up. Footprint and
+attribute output is unaffected. A global appearance pool declared once on the header is still carried.
 """
 
 import pyramids  # noqa: F401  # isort:skip  (keep first — activates vendored osgeo; see __init__)
@@ -54,7 +61,7 @@ def _magic_head(source: Any) -> "bytes | None":
                 source.seek(position)
             except Exception:  # noqa: BLE001
                 pass
-        return head if isinstance(head, (bytes, bytearray)) else None
+        return bytes(head) if isinstance(head, (bytes, bytearray)) else None
     if isinstance(source, (str, os.PathLike)):
         try:
             with open(source, "rb") as handle:
@@ -157,22 +164,27 @@ def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> Ci
     if meta.get("extensions") is not None:
         base["extensions"] = meta["extensions"]
 
-    merged: "CityModel | None" = None
+    merged: CityModel | None = None
     for feature in reader.select_all():
         cityjson_feature = flatcitybuf.to_cityjson_feature(feature, header)
         document = dict(base)
         document["CityObjects"] = cityjson_feature.get("CityObjects", {})
         document["vertices"] = cityjson_feature.get("vertices", [])
-        # A feature may carry its own appearance pool (CityJSONSeq allows it); prefer it to the header's.
-        if cityjson_feature.get("appearance") is not None:
-            document["appearance"] = cityjson_feature["appearance"]
+        # Appearance: a global pool declared on the header is carried (see ``base`` above). A
+        # *per-feature* appearance pool — which FlatCityBuf emits for textured data, one self-contained
+        # pool per feature — is deliberately NOT merged into the single model-level pool here: doing so
+        # correctly needs cross-feature material/texture index remapping, which is a follow-up (see the
+        # module docstring). Footprint and attribute output is unaffected; only full material/texture
+        # round-trip is deferred.
         model = parse_cityjson(document, selector)
         if merged is None:
             merged = model
         else:
             merged.objects.update(model.objects)
 
-    if merged is None:  # a header with no features: an empty model that still carries the header info
+    if (
+        merged is None
+    ):  # a header with no features: an empty model that still carries the header info
         empty = dict(base)
         empty["CityObjects"] = {}
         empty["vertices"] = []
