@@ -41,6 +41,28 @@ _MAGIC = b"fcb"
 _MAGIC_LEN = 8
 
 
+def _read_stream_head(stream: Any) -> "bytes | None":
+    """Read the first ``_MAGIC_LEN`` bytes of an open binary stream, restoring its position if it can.
+
+    Never raises: a stream that cannot report, read, or restore its position yields ``None`` (read
+    failed) or its head regardless (tell/seek failed). A text stream (non-bytes read) yields ``None``.
+    """
+    try:
+        position = stream.tell()
+    except Exception:  # noqa: BLE001 - a non-seekable stream still yields a readable head
+        position = None
+    try:
+        head = stream.read(_MAGIC_LEN)
+    except Exception:  # noqa: BLE001
+        return None
+    if position is not None:
+        try:
+            stream.seek(position)
+        except Exception:  # noqa: BLE001
+            pass
+    return bytes(head) if isinstance(head, (bytes, bytearray)) else None
+
+
 def _magic_head(source: Any) -> "bytes | None":
     """Return the first ``_MAGIC_LEN`` bytes of ``source`` (path, bytes, or binary file), or ``None``.
 
@@ -49,20 +71,7 @@ def _magic_head(source: Any) -> "bytes | None":
     if isinstance(source, (bytes, bytearray)):
         return bytes(source[:_MAGIC_LEN])
     if hasattr(source, "read"):
-        try:
-            position = source.tell()
-        except Exception:  # noqa: BLE001 - a non-seekable stream still yields a readable head
-            position = None
-        try:
-            head = source.read(_MAGIC_LEN)
-        except Exception:  # noqa: BLE001
-            return None
-        if position is not None:
-            try:
-                source.seek(position)
-            except Exception:  # noqa: BLE001
-                pass
-        return bytes(head) if isinstance(head, (bytes, bytearray)) else None
+        return _read_stream_head(source)
     if isinstance(source, (str, os.PathLike)):
         try:
             with open(source, "rb") as handle:
