@@ -49,6 +49,12 @@ dependencies = [
 # uncompressed tiles always read and write. DracoPy ships cp311-cp314 wheels for win-64/osx-arm64/
 # linux-64, so the extra builds nothing.
 draco = ["DracoPy>=2.2.0"]
+# `flatcitybuf` is the read backend for the FlatCityBuf (`.fcb`) cloud-optimised CityJSON encoding (#89).
+# Like `draco` it is imported lazily inside the driver's read path (never at module/class top, so
+# discovery reads the driver's class attributes without it) and raises a clear "install the flatcitybuf
+# extra" error only when a `.fcb` is actually read — a bare install reads the other formats unchanged.
+# It is a `py3-none-any` pure-Python wheel (only dep `flatbuffers`), so the extra builds nothing.
+flatcitybuf = ["flatcitybuf>=0.6.0"]
 
 [dependency-groups]
 dev = [
@@ -107,6 +113,7 @@ notebook = [
 cityjson = "pyramids_citymodels.drivers.cityjson:CityJsonDriver"
 citygml = "pyramids_citymodels.drivers.citygml:CityGmlDriver"
 3dtiles = "pyramids_citymodels.drivers.threedtiles:ThreeDTilesDriver"
+flatcitybuf = "pyramids_citymodels.drivers.flatcitybuf:FlatCityBufDriver"
 
 
 [project.urls]
@@ -204,7 +211,9 @@ markers = [
     # Needs a fetched vendor sample (large/binary, never committed); default run deselects it.
     "vendor_data: test needing a fetched vendor sample file",
     # Needs the optional draco extra (DracoPy) importable; wired into the pixi envs so it runs there.
-    "draco: test needing the optional draco extra (DracoPy) importable"
+    "draco: test needing the optional draco extra (DracoPy) importable",
+    # Needs the optional flatcitybuf extra importable; wired into the pixi envs so it runs there.
+    "flatcitybuf: test needing the optional flatcitybuf extra importable"
 ]
 
 
@@ -216,10 +225,11 @@ channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", { platform = "osx-arm64", macos = "14.0" }]
 
 [tool.pixi.pypi-dependencies]
-# Editable self-install with the `draco` extra, so the decode path is exercised in local runs and CI
-# (which installs from pixi.lock). The pip contract is unchanged: a bare `pip install` omits DracoPy.
+# Editable self-install with the `draco` + `flatcitybuf` extras, so both optional read/write paths are
+# exercised in local runs and CI (which installs from pixi.lock). The pip contract is unchanged: a bare
+# `pip install` omits DracoPy and flatcitybuf.
 # No [tool.pixi.dependencies] and no conda gdal — pyramids-core's vendored osgeo is used instead.
-pyramids-citymodels = { path = ".", editable = true, extras = ["draco"] }
+pyramids-citymodels = { path = ".", editable = true, extras = ["draco", "flatcitybuf"] }
 
 [tool.pixi.tasks]
 main = { cmd = "pytest -vvv --cov=src/pyramids_citymodels -sv -m 'not vendor_data' --cov-report=xml", description = "Run the main test suite" }
