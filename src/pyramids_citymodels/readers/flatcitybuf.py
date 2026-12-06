@@ -1,0 +1,182 @@
+"""Parse FlatCityBuf (``.fcb``) into the shared IR (issue #89).
+
+FlatCityBuf is a cloud-optimised CityJSON encoding: a FlatBuffers container with a packed R-tree
+spatial index and B+-tree attribute indices, holding the CityJSON data model. The optional
+``flatcitybuf`` package (the ``[flatcitybuf]`` extra) decodes it into **CityJSONSeq**-shaped data — a
+header (``transform`` / ``metadata`` / version, plus any appearance palette or Extensions) and one
+``CityJSONFeature`` per city feature, each with its own local, quantized ``vertices``.
+
+:func:`parse_flatcitybuf` reuses the CityJSON reader instead of re-implementing one: it combines the
+header with each feature into a standalone CityJSON document and runs it through
+:func:`~pyramids_citymodels.readers.cityjson.parse_cityjson` (which applies the ``transform``,
+dereferences boundaries, and carries semantics / appearance / Extensions), then merges the per-feature
+models into one. The ``flatcitybuf`` import is lazy — only the read path needs it, so a bare install
+reads the other city-model formats unchanged.
+"""
+
+import pyramids  # noqa: F401  # isort:skip  (keep first — activates vendored osgeo; see __init__)
+
+import os
+from typing import Any
+
+from pyramids_citymodels.errors import CityModelError
+from pyramids_citymodels.ir import CityModel
+from pyramids_citymodels.options import ObjectFilter
+from pyramids_citymodels.readers.cityjson import parse_cityjson
+
+__all__ = ["looks_like_flatcitybuf", "parse_flatcitybuf"]
+
+# FlatCityBuf files begin with the magic bytes b"fcb" at [0:3] and repeat them at [4:7]; byte 3 is the
+# format version. Mirrors fcb_core::check_magic_bytes — checked here WITHOUT importing flatcitybuf, so
+# the driver's `can_open` stays dependency-free (a bare install still recognises a `.fcb`).
+_MAGIC = b"fcb"
+_MAGIC_LEN = 8
+
+
+def _magic_head(source: Any) -> "bytes | None":
+    """Return the first ``_MAGIC_LEN`` bytes of ``source`` (path, bytes, or binary file), or ``None``.
+
+    Never raises: a missing file, a text stream, or an unreadable source yields ``None``.
+    """
+    if isinstance(source, (bytes, bytearray)):
+        return bytes(source[:_MAGIC_LEN])
+    if hasattr(source, "read"):
+        try:
+            position = source.tell()
+        except Exception:  # noqa: BLE001 - a non-seekable stream still yields a readable head
+            position = None
+        try:
+            head = source.read(_MAGIC_LEN)
+        except Exception:  # noqa: BLE001
+            return None
+        if position is not None:
+            try:
+                source.seek(position)
+            except Exception:  # noqa: BLE001
+                pass
+        return head if isinstance(head, (bytes, bytearray)) else None
+    if isinstance(source, (str, os.PathLike)):
+        try:
+            with open(source, "rb") as handle:
+                return handle.read(_MAGIC_LEN)
+        except OSError:
+            return None
+    return None
+
+
+def looks_like_flatcitybuf(source: Any) -> bool:
+    """Return ``True`` when ``source`` begins with the FlatCityBuf magic bytes.
+
+    This is the content sniff the driver's ``can_open`` uses. It reads only the first few bytes and
+    imports nothing, so it works on a bare install (no ``[flatcitybuf]`` extra) and never raises — a
+    missing file, a text document, or a short stream simply returns ``False``.
+
+    Examples:
+        - A FlatCityBuf file is recognised by its magic; other content is declined:
+            ```python
+            >>> looks_like_flatcitybuf(b"fcbXfcbY and the rest of the file")
+            True
+            >>> looks_like_flatcitybuf(b'{"type": "CityJSON"}')
+            False
+
+            ```
+    """
+    head = _magic_head(source)
+    return (
+        head is not None
+        and len(head) >= _MAGIC_LEN
+        and head[0:3] == _MAGIC
+        and head[4:7] == _MAGIC
+    )
+
+
+def _import_flatcitybuf() -> Any:
+    """Import the optional ``flatcitybuf`` backend, or raise a clear "install the extra" error.
+
+    Reading a ``.fcb`` is an opt-in runtime extra — a bare install reads the other city-model formats,
+    and only a FlatCityBuf read needs this backend — so the import is lazy and its absence raises an
+    actionable :class:`~pyramids_citymodels.errors.CityModelError` rather than a bare ``ImportError``.
+
+    Returns:
+        The imported ``flatcitybuf`` module.
+
+    Raises:
+        CityModelError: When ``flatcitybuf`` is not importable (the ``[flatcitybuf]`` extra is not
+            installed), naming the extra to install.
+    """
+    try:
+        import flatcitybuf
+    except ImportError as exc:
+        raise CityModelError(
+            "Reading a FlatCityBuf (.fcb) file needs the optional 'flatcitybuf' package; install it "
+            "with `pip install pyramids-citymodels[flatcitybuf]`"
+        ) from exc
+    return flatcitybuf
+
+
+def parse_flatcitybuf(source: Any, selector: "ObjectFilter | None" = None) -> CityModel:
+    """Parse a FlatCityBuf (``.fcb``) file into a :class:`~pyramids_citymodels.ir.CityModel`.
+
+    Each FlatCityBuf feature is a ``CityJSONFeature`` with its own local, quantized ``vertices``; this
+    combines the header (``transform`` / CRS / metadata / appearance / Extensions) with each feature
+    into a standalone CityJSON document, parses it with
+    :func:`~pyramids_citymodels.readers.cityjson.parse_cityjson`, and merges the per-feature objects
+    into one model.
+
+    Args:
+        source: A path to a ``.fcb`` file (``str`` or :class:`os.PathLike`). Only local files are
+            supported; remote HTTP-range reading is out of scope for now.
+        selector: An optional :class:`~pyramids_citymodels.options.ObjectFilter`, applied per feature
+            exactly as the CityJSON reader applies it (by id / type / attributes / bbox, before a
+            geometry is dereferenced). ``None`` reads every object.
+
+    Returns:
+        The merged city model, ``source_format`` set to ``"FlatCityBuf"``, with every (kept) boundary
+        dereferenced to transformed coordinate tuples.
+
+    Raises:
+        CityModelError: If the ``[flatcitybuf]`` extra is not installed, or ``source`` is not a path.
+    """
+    if not isinstance(source, (str, os.PathLike)):
+        raise CityModelError(
+            f"parse_flatcitybuf reads a .fcb file path, not {type(source).__name__}"
+        )
+    flatcitybuf = _import_flatcitybuf()
+
+    reader = flatcitybuf.FcbReader.open_file(os.fspath(source))
+    header = reader.header
+    meta = flatcitybuf.to_cityjson_metadata(header)
+    base: dict[str, Any] = {
+        "type": "CityJSON",
+        "version": meta.get("version"),
+        "transform": meta.get("transform"),
+        "metadata": meta.get("metadata", {}) or {},
+    }
+    if meta.get("appearance") is not None:
+        base["appearance"] = meta["appearance"]
+    if meta.get("extensions") is not None:
+        base["extensions"] = meta["extensions"]
+
+    merged: "CityModel | None" = None
+    for feature in reader.select_all():
+        cityjson_feature = flatcitybuf.to_cityjson_feature(feature, header)
+        document = dict(base)
+        document["CityObjects"] = cityjson_feature.get("CityObjects", {})
+        document["vertices"] = cityjson_feature.get("vertices", [])
+        # A feature may carry its own appearance pool (CityJSONSeq allows it); prefer it to the header's.
+        if cityjson_feature.get("appearance") is not None:
+            document["appearance"] = cityjson_feature["appearance"]
+        model = parse_cityjson(document, selector)
+        if merged is None:
+            merged = model
+        else:
+            merged.objects.update(model.objects)
+
+    if merged is None:  # a header with no features: an empty model that still carries the header info
+        empty = dict(base)
+        empty["CityObjects"] = {}
+        empty["vertices"] = []
+        merged = parse_cityjson(empty, selector)
+
+    merged.source_format = "FlatCityBuf"
+    return merged
