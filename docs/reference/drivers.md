@@ -1,6 +1,6 @@
 # Drivers
 
-`pyramids-citymodels` ships three readers for the 3D city-model exchange formats. Each turns a file
+`pyramids-citymodels` ships four readers for the 3D city-model exchange formats. Each turns a file
 into a `pyramids` [`FeatureCollection`](https://serapeum-org.github.io/pyramids/latest/) — a
 GeoDataFrame subclass — using one flat row model: a `surface_type` discriminator column and a
 `parent_id` foreign key, with the object's attributes passed through.
@@ -10,9 +10,15 @@ GeoDataFrame subclass — using one flat row model: a `surface_type` discriminat
 | `CityJsonDriver` | `cityjson` | `.city.json`, `.cityjson`, `.json` (content-sniffed) | stdlib `json` |
 | `CityGmlDriver` | `citygml` | `.gml`, `.citygml`, `.xml` (namespace-sniffed) | stdlib `xml.etree` |
 | `ThreeDTilesDriver` | `3dtiles` | `tileset.json` (`.json`, content-sniffed), `.b3dm`, `.glb` | stdlib `struct` + `numpy` |
+| `FlatCityBufDriver` | `flatcitybuf` | `.fcb` (magic-sniffed) | optional `[flatcitybuf]` extra |
 
-None declares a separate GDAL or any heavy backend: parsing is pure standard library (plus the
-`numpy`/`shapely`/`geopandas` that `pyramids-core` already provides).
+Only `FlatCityBufDriver` needs an optional backend — the `[flatcitybuf]` extra (a pure-Python wheel),
+imported lazily so a bare install still reads every other format; the other three parse with the pure
+standard library (plus the `numpy`/`shapely`/`geopandas` that `pyramids-core` already provides).
+**FlatCityBuf** is the cloud-optimised CityJSON encoding (FlatBuffers); each feature is a
+`CityJSONFeature`, so reading is round-tripped through the CityJSON path. This first version reads
+geometry, semantics, attributes, CRS and metadata; per-feature appearance pools (materials/textures)
+are not yet merged, and writing `.fcb` is out of scope (the upstream library is read-only).
 
 ## Usage
 
@@ -218,6 +224,11 @@ and/or a `lodX` container it holds directly (LOD read from the container), and r
         show_root_heading: true
         heading_level: 3
 
+::: pyramids_citymodels.drivers.flatcitybuf
+    options:
+        show_root_heading: true
+        heading_level: 3
+
 ## Reading API
 
 The functions the drivers build on — useful when you want the intermediate representation or the
@@ -240,6 +251,12 @@ flattener directly.
         show_root_heading: true
         heading_level: 3
         members: ["parse_3dtiles", "looks_like_3dtiles"]
+
+::: pyramids_citymodels.readers.flatcitybuf
+    options:
+        show_root_heading: true
+        heading_level: 3
+        members: ["parse_flatcitybuf", "looks_like_flatcitybuf"]
 
 ::: pyramids_citymodels.flatten
     options:
