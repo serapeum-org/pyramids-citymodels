@@ -31,7 +31,7 @@ jobs:
           cache: true
           # pixi.lock is lock-file format v7, which older pixi refuses to read;
           # match tests.yml / github-release.yml.
-          version: v0.73.0
+          version: v0.84.2
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
@@ -82,7 +82,7 @@ jobs:
           cache: true
           # Must match the pixi pinned in tests.yml and github-release.yml:
           # pixi.lock is lock-file format v7, which older pixi refuses to read.
-          version: v0.73.0
+          version: v0.84.2
 
       - name: Doctests (src)
         # MPLBACKEND=Agg forces the headless matplotlib backend so no example opens
