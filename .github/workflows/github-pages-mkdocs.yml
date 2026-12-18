@@ -63,24 +63,81 @@ jobs:
        && github.event.workflow_run.conclusion == 'success'
        && github.event.workflow_run.head_repository.fork == false)
     runs-on: ubuntu-latest
+    # A job-level block REPLACES the workflow default, so restate contents/pages: write (the mike deploy
+    # pushes to gh-pages) and add actions: read for the cross-run release-ref artifact download.
+    permissions:
+      contents: write
+      pages: write
+      actions: read
     steps:
+    - name: Download the release ref from the github-release run
+      # github-release cuts the version bump + folded-in lockfile commit on the release branch, not on the
+      # dispatch ref, so on the workflow_run path head_sha/head_branch point at pre-bump main. Fetch the
+      # released commit SHA it recorded and deploy from there, so the versioned docs reflect the released
+      # version -- the same release-ref handoff pypi-release uses. (Without it, deploy-release publishes OLD
+      # docs and regresses the `latest` alias.)
+      # continue-on-error: a draft release uploads no artifact; the resolve step reads that absence as
+      # "nothing to deploy" and skips the checkout, the deploy and the version extract rather than erroring.
+      if: github.event_name == 'workflow_run'
+      continue-on-error: true
+      uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: release-ref
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        path: .release-ref
+
+    - name: Resolve the ref to deploy
+      id: ref
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        # Fallback serves the `release` event, where github.ref is refs/tags/<tag> (the released tag).
+        FALLBACK_REF: ${{ github.ref }}
+      run: |
+        set -euo pipefail
+        if [ "$EVENT_NAME" = "workflow_run" ]; then
+          # No artifact => github-release withheld it (a draft release), or the run never reached the
+          # upload. Nothing was published, so there are no versioned docs to deploy and no `latest` alias
+          # to move: skip cleanly rather than erroring on the file.
+          if [ ! -f .release-ref/release-ref.txt ]; then
+            echo "::warning::no release-ref token; release docs deploy SKIPPED (draft release, or the token was unavailable)"
+            echo "- **Release docs deploy skipped** - no \`release-ref\` token (draft, or unavailable)" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          REF="$(cat .release-ref/release-ref.txt)"
+          # Shape, not mere non-emptiness: the producer writes `git rev-parse HEAD`, so a valid token is
+          # 40 hex characters. `-n` alone admits a blank ref, which checkout trims away and resolves to the
+          # default branch -- deploying pre-bump main as the released version and moving `latest` onto it.
+          case "$REF" in
+            "" | *[!0-9a-f]*) echo "::error::malformed release ref '$REF' -- refusing to deploy the default branch"; exit 1 ;;
+            *) ;;  # a non-empty all-hex string: looks like a SHA, fall through to the length check
+          esac
+          [ "${#REF}" -eq 40 ] || { echo "::error::release ref '$REF' is not a 40-char commit SHA"; exit 1; }
+        else
+          REF="$FALLBACK_REF"
+        fi
+        echo "resolved ref: ${REF}"
+        echo "ref=${REF}" >> "$GITHUB_OUTPUT"
+
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      if: steps.ref.outputs.skip != 'true'
       with:
         fetch-depth: 0
-        # head_branch (not head_sha): github-release pushes the version-bump +
-        # pixi.lock commits AFTER the workflow_run head_sha is captured, so the
-        # branch tip carries the released version while head_sha would check out
-        # the pre-bump tree. The fork guard in `if:` above keeps this from
-        # checking out untrusted code. Same choice as pypi-release.yml.
-        ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+        # workflow_run: the released commit SHA from the release-ref artifact (the tree that holds the
+        # bump); `release` event: the published tag. Both carry the released version. The SHA comes from
+        # the gated, fork-guarded release run, so the fork guard in `if:` above keeps untrusted code out.
+        ref: ${{ steps.ref.outputs.ref }}
 
     - name: Extract version from pyproject.toml
       id: version
+      if: steps.ref.outputs.skip != 'true'
       run: |
         VERSION=$(grep -m1 '^version' pyproject.toml | sed 's/.*"\(.*\)"/\1/')
         echo "tag=$VERSION" >> $GITHUB_OUTPUT
 
     - uses: serapeum-org/github-actions/actions/mkdocs-deploy@38c111084f99d5ff5f4a1e63bedce48fe33a10c0 # mkdocs/v1.3.1
+      if: steps.ref.outputs.skip != 'true'
       with:
         trigger: 'release'
         package-manager: 'pixi'
